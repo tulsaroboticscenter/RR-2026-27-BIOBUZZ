@@ -3,13 +3,15 @@ package org.firstinspires.ftc.teamcode.pathingauto;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow; //🥖
+import static org.firstinspires.ftc.teamcode.pedro.BluePoses.loadingZoneNear;
+import static org.firstinspires.ftc.teamcode.pedro.BluePoses.point2;
+import static org.firstinspires.ftc.teamcode.pedro.BluePoses.hiveShootPose;
+import static org.firstinspires.ftc.teamcode.pedro.BluePoses.hiveStartFront;
 
 import com.pedropathing.api.Paths;
-import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -19,28 +21,20 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import static org.firstinspires.ftc.teamcode.pedro.Poses.*;
 
 //🥖
 
-@Autonomous(name = "PedroPathAutoRed", group = "Autonomous")
-public class PedroPathAutoRed extends LinearOpMode {
-
+@Autonomous(name = "BLUE - Park Near End", group = "Pedro - Immediate")
+public class BlueParkNear extends LinearOpMode {
     private Follower follower;
 
-    private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(72);
     //🥖
-    DcMotor frontLeftDrive;
-    DcMotor frontRightDrive;
-    DcMotor backLeftDrive;
-    DcMotor backRightDrive;
     DcMotorEx flywheel;
     //🥖
     DcMotorEx flywheel2;
     DcMotor intake;
     DcMotor intake2;
     Servo servoGate;
-    Timer flywheelTimer = new Timer();
     //I am the jubilant one
     //however I have a challenge for you
     //find my 8 baguettes
@@ -49,8 +43,7 @@ public class PedroPathAutoRed extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                follow(follower, redHive()),
-                openServoGate,
+                follow(follower, hiveShootPose()),
                 shootPreload,
                 follow(follower, path2()),
                 follow(follower, path3())
@@ -58,23 +51,33 @@ public class PedroPathAutoRed extends LinearOpMode {
         );
     }
 
+    Timer flywheelTimer = new Timer();
+    double shootingSeconds = 4;
+
     @Override
     public void runOpMode() {
         Scheduler.reset();
 
         flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
+        flywheel2 = hardwareMap.get(DcMotorEx.class, "flywheel2");
         intake = hardwareMap.get(DcMotor.class, "intake");
         intake2 = hardwareMap.get(DcMotor.class, "intake2");
         servoGate = hardwareMap.get(Servo.class, "servoGate");
 
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        flywheel2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        flywheel.setDirection(DcMotorEx.Direction.REVERSE); //me when the ; is forgotten
+        flywheel2.setDirection(DcMotorEx.Direction.FORWARD); // idk A NINTH BAUGETTE?!
+        intake2.setDirection(DcMotorEx.Direction.REVERSE);
 
         follower = Constants.create(hardwareMap);
-        follower.setPose(start);
+        follower.setPose(hiveStartFront);
         follower.update();
         //🥖
 
         waitForStart();
+        servoGate.setPosition(0.6);
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
@@ -95,45 +98,35 @@ public class PedroPathAutoRed extends LinearOpMode {
         }
     }
 
-    public Path redHive() {
-        return Paths.line(start, redHive).linear(start, redHive);
+    public Path hiveShootPose() {
+        return Paths.line(hiveStartFront, hiveShootPose).linear(hiveStartFront, hiveShootPose);
     }
 
     public Path path2() {
-        return Paths.line(redHive, point2).tangent();
+        return Paths.line(hiveShootPose, point2).tangent();
     }
 
     public Path path3() {
-        return Paths.line(point2, point3).tangent();
+        return Paths.line(point2, loadingZoneNear).tangent();
     }
     public Command shootPreload = Command.build()
             .setStart(() -> {
                 flywheelTimer.reset();
             })
             .setExecute(() -> {
-                flywheel.setVelocity(1415);
-                if (flywheelTimer.seconds() > 0.75) {
+                flywheel.setVelocity(1170);
+                flywheel2.setVelocity(1170);
+                if (flywheelTimer.seconds() > 2) {
                     intake2.setPower(0.8);
                     intake.setPower(0.8);
                     //🥖
                 }
             })
-            .setDone(() -> flywheelTimer.seconds() > 2.75)
+            .setDone(() -> flywheelTimer.seconds() > shootingSeconds)
             .setEnd(endCondition -> {
                 flywheel.setVelocity(0);
+                flywheel2.setVelocity(0);
                 intake.setPower(0);
                 intake2.setPower(0);})
-            .requiring(flywheel, intake, intake2);
-    public Command openServoGate = Command.build()
-            .setStart(() -> {
-                //wowza
-            })
-            .setExecute(() -> {
-                servoGate.setPosition(90);
-            })
-            .setDone(() -> servoGate.getPosition() == 90)
-            .setEnd(endCondition -> {
-                //wowza
-            })
             .requiring(flywheel, intake, intake2);
 }
