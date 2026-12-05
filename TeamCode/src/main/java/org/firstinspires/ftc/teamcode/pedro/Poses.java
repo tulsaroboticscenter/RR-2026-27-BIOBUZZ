@@ -5,6 +5,11 @@ import com.pedropathing.math.Pose;
 
 public class Poses {
     public static final PoseFactory poseFactory = PoseFactory.degrees();
+
+    public static final Pose startOppositeSide = poseFactory.of(58.4966, 135.5452, 90);
+    public static final Pose redHiveOppositeShootPosition = poseFactory.of(58.585, 119.1895, 90);
+    public static final Pose redHiveFarParkCornerStart = poseFactory.of(58.585, 119.1895, 90);
+    public static final Pose redHiveFarParkCorner = poseFactory.of(12.7077, 118.7883, 0);
     public static final Pose start = poseFactory.of(58.8866, 7.1839, 90);
     public static final Pose redHiveShootingSpot = poseFactory.of(59.1237, 29.5269, -90.6081);
     public static final Pose loadingZoneFarSide = poseFactory.of(12.0751, 121.8813, 21.0199);
@@ -13,7 +18,7 @@ public class Poses {
     public static final Pose loadingZoneNearSideControl1 = poseFactory.of(7.9687, 28.7131, 0);
     public static final Pose hiveStartFront = poseFactory.of(56, 8, 270);
     public static final Pose hiveStartSide = poseFactory.of(9, 23, 0);
-    public static final Pose hiveShootPose = poseFactory.of(56, 20, 270);
+    public static final Pose hiveShootPose = poseFactory.of(56, 15, 270);
     public static final Pose hiveShootPoseRotated = poseFactory.of(56, 20, 90);
     public static final Pose hiveOppositeSide = poseFactory.of(56, 105, 270);
     public static final Pose blueStart = poseFactory.of(82, 135, 90);
@@ -23,7 +28,7 @@ public class Poses {
     public static final Pose parkingControlPoint = poseFactory.of(79,123, 0);
     public static final Pose loadingZoneFar = poseFactory.of(10, 115, 0);
     public static final Pose loadingZoneNearEdge = poseFactory.of(10, 85, 0);
-    public static final Pose loadingZoneNear = poseFactory.of(15, 83, 0);
+    public static final Pose loadingZoneNear = poseFactory.of(13, 83, 0);
     public static final Pose redLoadingZoneCorner = poseFactory.of(10, 118, 0);
     public static final Pose redLoadingZoneField = poseFactory.of(10, 95, 0);
     public static final Pose redGardenCorner = poseFactory.of(23, 22, 0);

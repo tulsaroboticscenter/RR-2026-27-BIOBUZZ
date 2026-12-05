@@ -24,7 +24,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 //🥖
 
-@Autonomous(name = "Under Hive And Park Far End", group = "Pedro - Immediate")
+@Autonomous(name = "Park Far End", group = "Pedro - Immediate")
 public class ParkFarThruHive extends LinearOpMode {
     private Follower follower;
 

@@ -4,8 +4,11 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow; //🥖
 import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveShootPose;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveStartFront;
 import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveStartSide;
 import static org.firstinspires.ftc.teamcode.pedro.Poses.loadingZoneFar;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.loadingZoneNearEdge;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.parkingControlPoint;
 import static org.firstinspires.ftc.teamcode.pedro.Poses.point2;
 
 import com.pedropathing.api.Paths;
@@ -47,8 +50,7 @@ public class WaitParkFar extends LinearOpMode {
         return sequential(
                 follow(follower, hiveShootPose()),
                 shootPreload,
-                follow(follower, path2()),
-                follow(follower, path3())
+                follow(follower, path2())
                 //🥖
         );
     }
@@ -105,16 +107,13 @@ public class WaitParkFar extends LinearOpMode {
     }
 
     public Path hiveShootPose() {
-        return Paths.line(hiveStartSide, hiveShootPose).linear(hiveStartSide, hiveShootPose);
+        return Paths.line(hiveStartFront, hiveShootPose).linear(hiveStartFront, hiveShootPose);
     }
 
     public Path path2() {
-        return Paths.line(hiveShootPose, point2).tangent();
+        return Paths.curve(hiveShootPose, parkingControlPoint, loadingZoneFar).reverseTangent();
     }
 
-    public Path path3() {
-        return Paths.line(point2, loadingZoneFar).tangent();
-    }
     public Command shootPreload = Command.build()
             .setStart(() -> {
                 flywheelTimer.reset();
