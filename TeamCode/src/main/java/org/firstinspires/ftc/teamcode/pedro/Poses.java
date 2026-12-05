@@ -9,9 +9,9 @@ public class Poses {
     public static double flywheelSpeed = 1100;
 
     public static final Pose startOppositeSide = poseFactory.of(58.4966, 135.5452, 90);
-    public static final Pose redHiveOppositeShootPosition = poseFactory.of(58.585, 119.1895, 90);
-    public static final Pose redHiveFarParkCornerStart = poseFactory.of(58.585, 119.1895, 90);
-    public static final Pose redHiveFarParkCorner = poseFactory.of(12.7077, 118.7883, 0);
+    public static final Pose hiveOppositeShootPosition = poseFactory.of(58.585, 119.1895, 90);
+    public static final Pose hiveFarParkCornerStart = poseFactory.of(58.585, 119.1895, 90);
+    public static final Pose hiveFarParkCorner = poseFactory.of(12.7077, 118.7883, 0);
     public static final Pose start = poseFactory.of(58.8866, 7.1839, 90);
     public static final Pose redHiveShootingSpot = poseFactory.of(59.1237, 29.5269, -90.6081);
     public static final Pose loadingZoneFarSide = poseFactory.of(12.0751, 121.8813, 21.0199);
