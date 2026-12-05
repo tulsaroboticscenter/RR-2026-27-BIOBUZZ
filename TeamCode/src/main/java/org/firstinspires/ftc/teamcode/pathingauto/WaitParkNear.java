@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.pathingauto;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow; //🥖
+import static org.firstinspires.ftc.teamcode.pedro.Poses.flywheelSpeed;
 import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveShootPose;
 import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveStartSide;
 import static org.firstinspires.ftc.teamcode.pedro.Poses.loadingZoneFar;
@@ -122,8 +123,8 @@ public class WaitParkNear extends LinearOpMode {
                 flywheelTimer.reset();
             })
             .setExecute(() -> {
-                flywheel.setVelocity(1170);
-                flywheel2.setVelocity(1170);
+                flywheel.setVelocity(flywheelSpeed);
+                flywheel2.setVelocity(flywheelSpeed);
                 if (flywheelTimer.seconds() > 2) {
                     intake2.setPower(0.8);
                     intake.setPower(0.8);

@@ -6,6 +6,8 @@ import com.pedropathing.math.Pose;
 public class Poses {
     public static final PoseFactory poseFactory = PoseFactory.degrees();
 
+    public static double flywheelSpeed = 1100;
+
     public static final Pose startOppositeSide = poseFactory.of(58.4966, 135.5452, 90);
     public static final Pose redHiveOppositeShootPosition = poseFactory.of(58.585, 119.1895, 90);
     public static final Pose redHiveFarParkCornerStart = poseFactory.of(58.585, 119.1895, 90);
@@ -18,7 +20,7 @@ public class Poses {
     public static final Pose loadingZoneNearSideControl1 = poseFactory.of(7.9687, 28.7131, 0);
     public static final Pose hiveStartFront = poseFactory.of(56, 8, 270);
     public static final Pose hiveStartSide = poseFactory.of(9, 23, 0);
-    public static final Pose hiveShootPose = poseFactory.of(56, 15, 270);
+    public static final Pose hiveShootPose = poseFactory.of(56, 10, 270);
     public static final Pose hiveShootPoseRotated = poseFactory.of(56, 20, 90);
     public static final Pose hiveOppositeSide = poseFactory.of(56, 105, 270);
     public static final Pose blueStart = poseFactory.of(82, 135, 90);
