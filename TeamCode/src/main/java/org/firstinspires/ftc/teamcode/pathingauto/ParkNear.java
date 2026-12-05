@@ -5,7 +5,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow; //🥖
 import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveShootPose;
 import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveStartFront;
-import static org.firstinspires.ftc.teamcode.pedro.Poses.loadingZoneNear;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.loadingZoneNearEdge;
 import static org.firstinspires.ftc.teamcode.pedro.Poses.point2;
 
 import com.pedropathing.api.Paths;
@@ -107,7 +107,7 @@ public class ParkNear extends LinearOpMode {
     }
 
     public Path path3() {
-        return Paths.line(point2, loadingZoneNear).tangent();
+        return Paths.line(point2, loadingZoneNearEdge).tangent();
     }
     public Command shootPreload = Command.build()
             .setStart(() -> {

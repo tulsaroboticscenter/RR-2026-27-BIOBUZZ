@@ -4,6 +4,7 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow; //🥖
 import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveShootPose;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveShootPoseRotated;
 import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveStartSide;
 import static org.firstinspires.ftc.teamcode.pedro.Poses.loadingZoneNear;
 import static org.firstinspires.ftc.teamcode.pedro.Poses.point2;
@@ -46,6 +47,7 @@ public class WaitParkNear extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 follow(follower, hiveShootPose()),
+                follow(follower, hiveShootPoseRotate()),
                 shootPreload,
                 follow(follower, path2()),
                 follow(follower, path3())
@@ -102,7 +104,10 @@ public class WaitParkNear extends LinearOpMode {
     }
 
     public Path hiveShootPose() {
-        return Paths.line(hiveStartSide, hiveShootPose).linear(hiveStartSide, hiveShootPose);
+        return Paths.line(hiveStartSide, hiveShootPose).tangent();
+    }
+    public Path hiveShootPoseRotate() {
+        return Paths.line(hiveShootPose, hiveShootPoseRotated).tangent();
     }
 
     public Path path2() {
