@@ -3,10 +3,10 @@ package org.firstinspires.ftc.teamcode.pathingauto;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow; //🥖
-import static org.firstinspires.ftc.teamcode.pedro.BluePoses.loadingZoneNear;
-import static org.firstinspires.ftc.teamcode.pedro.BluePoses.point2;
-import static org.firstinspires.ftc.teamcode.pedro.BluePoses.hiveShootPose;
-import static org.firstinspires.ftc.teamcode.pedro.BluePoses.hiveStartFront;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveShootPose;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveStartFront;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.loadingZoneFar;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.point2;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.follower.Follower;
@@ -24,8 +24,8 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 //🥖
 
-@Autonomous(name = "BLUE - Park Near End", group = "Pedro - Immediate")
-public class BlueParkNear extends LinearOpMode {
+@Autonomous(name = "Park Far End", group = "Pedro - Immediate")
+public class ParkFar extends LinearOpMode {
     private Follower follower;
 
     //🥖
@@ -107,7 +107,7 @@ public class BlueParkNear extends LinearOpMode {
     }
 
     public Path path3() {
-        return Paths.line(point2, loadingZoneNear).tangent();
+        return Paths.line(point2, loadingZoneFar).tangent();
     }
     public Command shootPreload = Command.build()
             .setStart(() -> {

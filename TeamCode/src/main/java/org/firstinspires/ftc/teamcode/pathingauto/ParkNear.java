@@ -3,10 +3,10 @@ package org.firstinspires.ftc.teamcode.pathingauto;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow; //🥖
-import static org.firstinspires.ftc.teamcode.pedro.BluePoses.hiveShootPose;
-import static org.firstinspires.ftc.teamcode.pedro.BluePoses.hiveStartFront;
-import static org.firstinspires.ftc.teamcode.pedro.BluePoses.loadingZoneFar;
-import static org.firstinspires.ftc.teamcode.pedro.BluePoses.parkingControlPoint;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveShootPose;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveStartFront;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.loadingZoneNear;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.point2;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.follower.Follower;
@@ -24,8 +24,8 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 //🥖
 
-@Autonomous(name = "BLUE - Under Hive And Park Far End", group = "Pedro - Immediate")
-public class BlueParkFarThruHive extends LinearOpMode {
+@Autonomous(name = "Park Near End", group = "Pedro - Immediate")
+public class ParkNear extends LinearOpMode {
     private Follower follower;
 
     //🥖
@@ -45,7 +45,8 @@ public class BlueParkFarThruHive extends LinearOpMode {
         return sequential(
                 follow(follower, hiveShootPose()),
                 shootPreload,
-                follow(follower, path2())
+                follow(follower, path2()),
+                follow(follower, path3())
                 //🥖
         );
     }
@@ -102,9 +103,12 @@ public class BlueParkFarThruHive extends LinearOpMode {
     }
 
     public Path path2() {
-        return Paths.curve(hiveShootPose, parkingControlPoint, loadingZoneFar).reverseTangent();
+        return Paths.line(hiveShootPose, point2).tangent();
     }
 
+    public Path path3() {
+        return Paths.line(point2, loadingZoneNear).tangent();
+    }
     public Command shootPreload = Command.build()
             .setStart(() -> {
                 flywheelTimer.reset();

@@ -3,10 +3,10 @@ package org.firstinspires.ftc.teamcode.pathingauto;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow; //🥖
-import static org.firstinspires.ftc.teamcode.pedro.RedPoses.hiveStartFront;
-import static org.firstinspires.ftc.teamcode.pedro.RedPoses.loadingZoneFar;
-import static org.firstinspires.ftc.teamcode.pedro.RedPoses.point2;
-import static org.firstinspires.ftc.teamcode.pedro.RedPoses.hiveShootPose;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveShootPose;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveStartFront;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.loadingZoneFar;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.parkingControlPoint;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.follower.Follower;
@@ -24,8 +24,8 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 //🥖
 
-@Autonomous(name = "RED - Park Far End", group = "Pedro - Immediate")
-public class RedParkFar extends LinearOpMode {
+@Autonomous(name = "Under Hive And Park Far End", group = "Pedro - Immediate")
+public class ParkFarThruHive extends LinearOpMode {
     private Follower follower;
 
     //🥖
@@ -45,8 +45,7 @@ public class RedParkFar extends LinearOpMode {
         return sequential(
                 follow(follower, hiveShootPose()),
                 shootPreload,
-                follow(follower, path2()),
-                follow(follower, path3())
+                follow(follower, path2())
                 //🥖
         );
     }
@@ -103,19 +102,16 @@ public class RedParkFar extends LinearOpMode {
     }
 
     public Path path2() {
-        return Paths.line(hiveShootPose, point2).tangent();
+        return Paths.curve(hiveShootPose, parkingControlPoint, loadingZoneFar).reverseTangent();
     }
 
-    public Path path3() {
-        return Paths.line(point2, loadingZoneFar).tangent();
-    }
     public Command shootPreload = Command.build()
             .setStart(() -> {
                 flywheelTimer.reset();
             })
             .setExecute(() -> {
-                flywheel.setVelocity(1100);
-                flywheel2.setVelocity(1100); //WOWZA A SECOND FLYWHEELLLL???/
+                flywheel.setVelocity(1170);
+                flywheel2.setVelocity(1170);
                 if (flywheelTimer.seconds() > 2) {
                     intake2.setPower(0.8);
                     intake.setPower(0.8);

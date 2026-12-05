@@ -3,9 +3,14 @@ package org.firstinspires.ftc.teamcode.pedro;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 
-public class BluePoses {
+public class Poses {
     public static final PoseFactory poseFactory = PoseFactory.degrees();
-
+    public static final Pose start = poseFactory.of(58.8866, 7.1839, 90);
+    public static final Pose redHiveShootingSpot = poseFactory.of(59.1237, 29.5269, -90.6081);
+    public static final Pose loadingZoneFarSide = poseFactory.of(12.0751, 121.8813, 21.0199);
+    public static final Pose loadingZoneFarSideControl1 = poseFactory.of(63.1305, 141.5, 0);
+    public static final Pose loadingZoneNearSide = poseFactory.of(10.1936, 89.1968, -92.1067);
+    public static final Pose loadingZoneNearSideControl1 = poseFactory.of(7.9687, 28.7131, 0);
     public static final Pose hiveStartFront = poseFactory.of(56, 8, 270);
     public static final Pose hiveStartSide = poseFactory.of(9, 23, 0);
     public static final Pose hiveShootPose = poseFactory.of(56, 20, 270);

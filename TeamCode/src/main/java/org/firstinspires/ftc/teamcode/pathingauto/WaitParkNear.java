@@ -3,10 +3,10 @@ package org.firstinspires.ftc.teamcode.pathingauto;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow; //🥖
-import static org.firstinspires.ftc.teamcode.pedro.RedPoses.hiveStartFront;
-import static org.firstinspires.ftc.teamcode.pedro.RedPoses.loadingZoneNear;
-import static org.firstinspires.ftc.teamcode.pedro.RedPoses.point2;
-import static org.firstinspires.ftc.teamcode.pedro.RedPoses.hiveShootPose;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveShootPose;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveStartSide;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.loadingZoneNear;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.point2;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.follower.Follower;
@@ -24,9 +24,11 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 //🥖
 
-@Autonomous(name = "RED - Park Near End", group = "Pedro - Immediate")
-public class RedParkNear extends LinearOpMode {
+@Autonomous(name = "Wait And Park Near End", group = "Pedro - Waiting")
+public class WaitParkNear extends LinearOpMode {
     private Follower follower;
+    Timer waitTimer = new Timer();
+    double waitingSeconds = 14;
 
     //🥖
     DcMotorEx flywheel;
@@ -72,7 +74,7 @@ public class RedParkNear extends LinearOpMode {
         intake2.setDirection(DcMotorEx.Direction.REVERSE);
 
         follower = Constants.create(hardwareMap);
-        follower.setPose(hiveStartFront);
+        follower.setPose(hiveStartSide);
         follower.update();
         //🥖
 
@@ -81,25 +83,26 @@ public class RedParkNear extends LinearOpMode {
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
-            follower.update();
-            Scheduler.execute();
+            // Wait on the side wall until alliance partner shoots first, then shoot and park
+            if (waitTimer.seconds() > waitingSeconds) {
+                follower.update();
+                Scheduler.execute();
 
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
+                telemetry.addData("x", follower.pose().x());
+                telemetry.addData("y", follower.pose().y());
+                telemetry.addData("heading", follower.pose().heading());
 
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
+                if (follower.currentPath() != null) {
+                    telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
+                    telemetry.addData("Path number", follower.pathIndex());
+                }
                 //🥖
             }
-
-            telemetry.update();
         }
     }
 
     public Path hiveShootPose() {
-        return Paths.line(hiveStartFront, hiveShootPose).linear(hiveStartFront, hiveShootPose);
+        return Paths.line(hiveStartSide, hiveShootPose).linear(hiveStartSide, hiveShootPose);
     }
 
     public Path path2() {
@@ -114,8 +117,8 @@ public class RedParkNear extends LinearOpMode {
                 flywheelTimer.reset();
             })
             .setExecute(() -> {
-                flywheel.setVelocity(1100);
-                flywheel2.setVelocity(1100); //WOWZA A SECOND FLYWHEELLLL???/
+                flywheel.setVelocity(1170);
+                flywheel2.setVelocity(1170);
                 if (flywheelTimer.seconds() > 2) {
                     intake2.setPower(0.8);
                     intake.setPower(0.8);

@@ -3,10 +3,10 @@ package org.firstinspires.ftc.teamcode.pathingauto;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow; //🥖
-import static org.firstinspires.ftc.teamcode.pedro.BluePoses.hiveShootPose;
-import static org.firstinspires.ftc.teamcode.pedro.BluePoses.hiveStartSide;
-import static org.firstinspires.ftc.teamcode.pedro.BluePoses.loadingZoneNear;
-import static org.firstinspires.ftc.teamcode.pedro.BluePoses.point2;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveShootPose;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.hiveStartSide;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.loadingZoneFar;
+import static org.firstinspires.ftc.teamcode.pedro.Poses.point2;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.follower.Follower;
@@ -24,8 +24,8 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 //🥖
 
-@Autonomous(name = "BLUE - Wait And Park Near End", group = "Pedro - Waiting")
-public class BlueWaitParkNear extends LinearOpMode {
+@Autonomous(name = "Wait And Park Far End", group = "Pedro - Waiting")
+public class WaitParkFar extends LinearOpMode {
     private Follower follower;
     Timer waitTimer = new Timer();
     double waitingSeconds = 14;
@@ -79,6 +79,7 @@ public class BlueWaitParkNear extends LinearOpMode {
         //🥖
 
         waitForStart();
+        waitTimer.reset();
         servoGate.setPosition(0.6);
         schedule(autoRoutine());
 
@@ -96,8 +97,10 @@ public class BlueWaitParkNear extends LinearOpMode {
                     telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
                     telemetry.addData("Path number", follower.pathIndex());
                 }
-                //🥖
+                    //🥖
             }
+
+            telemetry.update();
         }
     }
 
@@ -110,7 +113,7 @@ public class BlueWaitParkNear extends LinearOpMode {
     }
 
     public Path path3() {
-        return Paths.line(point2, loadingZoneNear).tangent();
+        return Paths.line(point2, loadingZoneFar).tangent();
     }
     public Command shootPreload = Command.build()
             .setStart(() -> {
